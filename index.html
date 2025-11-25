@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolidária | Projeto Integrador</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        :root {
+            --primary: #00e676;
+            --secondary: #2979ff;
+            --dark: #1a1a2e;
+            --gradient: linear-gradient(135deg, #00C853 0%, #2962FF 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--secondary); }
+        .logo span { color: var(--primary); }
+        nav a { text-decoration: none; color: #555; margin-left: 25px; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--secondary); }
+
+        /* --- HERO SECTION COM IMAGEM DE FUNDO --- */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            /* Imagem de fundo de tecnologia/bancada */
+            background: url('https://images.unsplash.com/photo-1597872252721-24b16e640581?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* Máscara escura sobre a imagem para ler o texto */
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 47, 0.85); /* Azul escuro transparente */
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 800px; animation: fadeInUp 1s ease-out; }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; font-weight: 700; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; color: #ddd; }
+
+        .btn {
+            padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600;
+            transition: 0.3s; display: inline-block; border: none; cursor: pointer;
+        }
+        .btn-primary { background: var(--gradient); color: white; box-shadow: 0 5px 15px rgba(0, 230, 118, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 230, 118, 0.6); }
+
+        /* --- CARDS COM IMAGENS --- */
+        .section-title { text-align: center; margin: 60px 0 40px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; padding-bottom: 80px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+        .card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s;
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+
+        /* Estilo da Imagem do Card */
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; /* Corta a imagem para caber sem distorcer */
+        }
+
+        .card-body { padding: 25px; text-align: center; }
+        .card-body h3 { margin-bottom: 10px; color: var(--dark); }
+        .card-body p { color: #666; font-size: 0.9rem; line-height: 1.6; }
+
+        /* --- RASTREAMENTO --- */
+        .tracker-section {
+            background: var(--dark); color: white; padding: 60px 20px; text-align: center;
+        }
+        .tracker-box {
+            background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px;
+            max-width: 600px; margin: 30px auto; border: 1px solid rgba(255,255,255,0.2);
+        }
+        input { padding: 15px; width: 60%; border-radius: 5px; border: none; }
+        
+        #result { display: none; background: white; color: #333; margin-top: 20px; padding: 20px; border-radius: 10px; text-align: left; }
+        .timeline-item { border-left: 3px solid var(--primary); padding-left: 15px; margin-bottom: 15px; }
+
+        footer { background: #111; color: #777; text-align: center; padding: 30px; }
+
+        @keyframes fadeInUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+        
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            input { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-microchip"></i> Tech<span>Solidária</span></div>
+        <nav>
+            <a href="#">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#rastreio">Rastrear</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tecnologia com<br>Impacto Real</h1>
+            <p>Manutenção especializada e reuso inteligente de hardware.<br>Sua peça antiga vira futuro para quem precisa.</p>
+            <a href="#rastreio" class="btn btn-primary">Começar Agora</a>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <div class="section-title">
+            <h2>Ciclo de Vida TechSolidária</h2>
+            <p>Como transformamos hardware em oportunidade</p>
+        </div>
+        
+        <div class="container">
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Manutenção Técnica" class="card-img">
+                    <div class="card-body">
+                        <h3><i class="fas fa-tools" style="color:var(--secondary)"></i> Manutenção Técnica</h3>
+                        <p>Diagnosticamos e consertamos computadores com o melhor custo-benefício. O lucro financia nosso braço social.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Sustentabilidade" class="card-img">
+                    <div class="card-body">
+                        <h3><i class="fas fa-recycle" style="color:var(--primary)"></i> Eco-Triagem</h3>
+                        <p>Recebemos doações de peças. O que funciona é reutilizado; o que não funciona é descartado corretamente.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Inclusão Digital" class="card-img">
+                    <div class="card-body">
+                        <h3><i class="fas fa-graduation-cap" style="color:#ff9800"></i> Inclusão Digital</h3>
+                        <p>Montamos laboratórios com peças de reuso para escolas públicas e ONGs da comunidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rastreio" class="tracker-section">
+        <h2><i class="fas fa-search-location"></i> Rastreabilidade</h2>
+        <p>A transparência é nosso código-fonte. Veja para onde foi sua doação.</p>
+        
+        <div class="tracker-box">
+            <input type="text" id="inputCode" placeholder="Digite o código da etiqueta (Ex: LAB-2025)">
+            <button onclick="track()" class="btn btn-primary" style="margin-left: 5px;">Buscar</button>
+
+            <div id="result">
+                <h3>📦 Status: <span id="codeDisplay"></span></h3>
+                <br>
+                <div class="timeline-item">
+                    <strong>✅ Triagem (Oficina Central)</strong><br>
+                    <small>Peça testada e aprovada. (Fonte e Memória recuperadas)</small>
+                </div>
+                <div class="timeline-item">
+                    <strong>🛠️ Montagem</strong><br>
+                    <small>Integrado ao computador ID #402 (Linux Mint instalado)</small>
+                </div>
+                <div class="timeline-item">
+                    <strong>🏫 Entrega Realizada</strong><br>
+                    <small style="color:green; font-weight:bold;">Destino: Escola Municipal Futuro do Saber</small>
+                </div>
+                <p style="margin-top:10px; color:var(--secondary); font-size:0.9rem;"><em>"Graças a esta peça, 2 alunos podem usar o laboratório simultaneamente."</em></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>TechSolidária &copy; 2025 - Solução criada para o Projeto Integrador Senac</p>
+    </footer>
+
+    <script>
+        function track() {
+            let code = document.getElementById('inputCode').value;
+            if(code.trim() === "") {
+                alert("Por favor, digite um código.");
+                return;
+            }
+            document.getElementById('codeDisplay').innerText = code;
+            let res = document.getElementById('result');
+            res.style.display = 'none';
+            setTimeout(() => { res.style.display = 'block'; }, 200);
+        }
+    </script>
+</body>
+</html>
